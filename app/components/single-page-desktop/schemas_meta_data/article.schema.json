@@ -1,0 +1,25 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "%%TITLE%%",
+  "description": "%%DESCRIPTION%%",
+  "image": "%%THUMBNAIL%%",
+  "author": {
+    "@type": "Person",
+    "name": "%%AUTHOR_NAME%%"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "%%PUBLISHER_NAME%%",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "%%PUBLISHER_LOGO%%"
+    }
+  },
+  "datePublished": "%%DATE_PUBLISHED%%",
+  "dateModified": "%%DATE_MODIFIED%%",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "%%CANONICAL_URL%%"
+  }
+}

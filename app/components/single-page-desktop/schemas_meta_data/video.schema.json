@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "%%TITLE%%",
+  "description": "%%DESCRIPTION%%",
+  "thumbnailUrl": "%%THUMBNAIL%%",
+  "author": {
+    "@type": "Person",
+    "name": "%%AUTHOR_NAME%%"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "%%CANONICAL_URL%%"
+  },
+  "datePublished": "%%DATE_PUBLISHED%%",
+  "duration": "%%DURATION_ISO8601%%",
+  "embedUrl": "%%VIDEO_EMBED_URL%%",
+  "contentUrl": "%%CANONICAL_URL%%",
+  "publisher": {
+    "@type": "Organization",
+    "name": "%%PUBLISHER_NAME%%",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "%%PUBLISHER_LOGO%%"
+    }
+  }
+}

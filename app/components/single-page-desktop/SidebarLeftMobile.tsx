@@ -43,6 +43,7 @@ function SideBarLeftMobile({ sidesData }: { sidesData: Sides[] }) {
 
 function SideBarTree({ side, i }: { side: Sides; i: number }) {
   const [isOpen, setIsOpen] = useState(true);
+  const createSectionId = side.data.split(" ").join("_");
 
   return (
     <li
@@ -68,13 +69,16 @@ function SideBarTree({ side, i }: { side: Sides; i: number }) {
          * Icon
          */}
         <span className="text-lg">
-          {i + 1}. {/* <FolderIcon className="w-5 text-neutral-400" /> */}
+          {/* {i + 1}.  */}
+          {/* <FolderIcon className="w-5 text-neutral-400" /> */}
         </span>
 
         {/**
          * Title
          */}
-        <p className="text-lg">{side.data}</p>
+        <p className="text-sm">
+          <a href={`#${createSectionId}`}>{side.data}</a>
+        </p>
       </span>
 
       {isOpen && (

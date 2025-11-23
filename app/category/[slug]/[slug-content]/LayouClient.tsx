@@ -34,7 +34,7 @@ function LayoutClient({
   const getHTMLTree = new HTMLTreeBuilder(rawNodes).getNodes();
 
   return (
-    <>
+    <div className="radial_bg">
       <Header thumbnail={thumbnail || ""}>
         <div className="w-[650px] flex flex-col space-y-8 items-center justify-center -mt-10">
           <h1 className="text-center font-extrabold text-white text-[min(6vw,32px)]">
@@ -54,7 +54,7 @@ function LayoutClient({
         <div
           style={{ backgroundImage: `url('${thumbnail}')` }}
           className={`w-[450px] h-[300px] lg:w-[600px] lg:h-[325px] bg-background absolute left-1/2 top-[275px] 
-                    lg:top-[250px] -translate-x-1/2 rounded-xl bg-cover bg-center ring-2 ring-neutral-800`}
+                    lg:top-[250px] -translate-x-1/2 rounded-xl bg-cover bg-center ring-2 ring-neutral-800 z-50`}
         ></div>
       </Header>
 
@@ -76,7 +76,7 @@ function LayoutClient({
           <SideBarRight />
         </aside>
       </Main>
-    </>
+    </div>
   );
 }
 
@@ -90,7 +90,7 @@ function Header({
   return (
     <header
       style={{ backgroundImage: `url('${thumbnail}')` }}
-      className="h-[345px] flex items-center justify-center relative ring-1 bg-cover ring-neutral-800 bg-background"
+      className="relative h-[345px] flex items-center justify-center ring-1 bg-cover ring-neutral-800 bg-background"
     >
       {children}
     </header>

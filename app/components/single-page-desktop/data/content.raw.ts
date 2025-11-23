@@ -4,7 +4,7 @@
  */
 export const CONTENT_RAW = [
   `
-<h1 id="judul-utama">8 Kursus SEO yang Sebenarnya Mengajarkan Anda SEO</h1>
+<h1>8 Kursus SEO yang Sebenarnya Mengajarkan Anda SEO</h1>
 
 <p>
   Di artikel ini kita akan membahas 8 kursus SEO yang benar-benar mengajarkan praktik SEO —

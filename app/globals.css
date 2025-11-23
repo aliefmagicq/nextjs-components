@@ -26,6 +26,10 @@ body {
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   button {
     @apply cursor-pointer;
   }
@@ -151,5 +155,15 @@ body {
 
   .tiptap iframe {
     @apply w-full h-[500px];
+  }
+
+  .radial_bg {
+    background-color: #0a0a0a;
+    background-image: radial-gradient(
+      circle at 50% -10%,
+      hsla(244.85294117647055, 100%, 10%, 1) 10%,
+      transparent 40%
+    );
+    background-blend-mode: normal;
   }
 }

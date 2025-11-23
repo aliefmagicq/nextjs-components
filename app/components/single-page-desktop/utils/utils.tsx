@@ -6,6 +6,7 @@ export type Node = {
   type: string;
   data: string;
   child: Node[];
+  id_string: string;
 };
 
 type BuildNodesTree = {
@@ -40,8 +41,17 @@ export default class HTMLTreeBuilder {
 
     for (const tag of arr) {
       const level = parseInt(tag.type[1]);
-      const node: Node = { type: tag.type, data: tag.data, child: [] };
 
+      /** pilih index ke 1 aja biar enteng performa */
+      const randomIds = crypto.randomUUID().split("-").at(1) as string;
+      const node: Node = {
+        type: tag.type,
+        data: tag.data,
+        child: [],
+        id_string: randomIds,
+      };
+
+      /** klo heading 1 */
       if (level === 1) {
         root.push(node);
         stack.length = 0;
@@ -98,6 +108,46 @@ export function parseHTMLContent(content: string) {
     replace(domNode) {
       if (domNode instanceof Element) {
         /**
+         * change heading masih kasaran
+         */
+        switch (domNode.name) {
+          case "h1": {
+            const children = domNode.children.filter((d) => d.type === "text");
+            const text = children.at(0)?.data;
+            const sectionId = text?.split(" ").join("_");
+            return <h1 id={`${sectionId}`}>{text}</h1>;
+          }
+
+          case "h2": {
+            const children = domNode.children.filter((d) => d.type === "text");
+            const text = children.at(0)?.data;
+            const sectionId = text?.split(" ").join("_");
+            return <h2 id={`${sectionId}`}>{text}</h2>;
+          }
+
+          case "h3": {
+            const children = domNode.children.filter((d) => d.type === "text");
+            const text = children.at(0)?.data;
+            const sectionId = text?.split(" ").join("_");
+            return <h3 id={`${sectionId}`}>{text}</h3>;
+          }
+
+          case "h4": {
+            const children = domNode.children.filter((d) => d.type === "text");
+            const text = children.at(0)?.data;
+            const sectionId = text?.split(" ").join("_");
+            return <h4 id={`${sectionId}`}>{text}</h4>;
+          }
+
+          case "h5": {
+            const children = domNode.children.filter((d) => d.type === "text");
+            const text = children.at(0)?.data;
+            const sectionId = text?.split(" ").join("_");
+            return <h5 id={`${sectionId}`}>{text}</h5>;
+          }
+        }
+
+        /**
          * cvt img ke <Image/> via Next/Image
          */
         if (domNode.name === "img") {
@@ -125,6 +175,7 @@ export function parseHTMLContent(content: string) {
     },
   });
 
+  // console.log({ parsedContent });
   return { content: parsedContent };
 }
 

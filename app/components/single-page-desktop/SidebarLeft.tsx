@@ -4,6 +4,7 @@ import { ChevronDownIcon, ChevronRightIcon } from "@heroicons/react/16/solid";
 import { useState } from "react";
 
 type Sides = {
+  id_string: string;
   type: string;
   data: string;
   child: Sides[];
@@ -15,15 +16,16 @@ function SideBarLeft({ sidesData }: { sidesData: Sides[] }) {
       {/* outer list */}
       <ul className="flex flex-col items-start justify-center">
         {sidesData.map((side, i) => (
-          <SideBarTree side={side} i={i} key={i} />
+          <SideBarTree side={side} key={i} />
         ))}
       </ul>
     </div>
   );
 }
 
-function SideBarTree({ side, i }: { side: Sides; i: number }) {
+function SideBarTree({ side }: { side: Sides }) {
   const [isOpen, setIsOpen] = useState(true);
+  const createSectionId = side.data.split(" ").join("_");
 
   return (
     <li
@@ -56,13 +58,15 @@ function SideBarTree({ side, i }: { side: Sides; i: number }) {
         {/**
          * Title
          */}
-        <p className="text-sm">{side.data}</p>
+        <p className="text-sm">
+          <a href={`#${createSectionId}`}>{side.data}</a>
+        </p>
       </span>
 
       {isOpen && (
         <ul className={`ml-4 flex flex-col items-start justify-center`}>
           {side.child?.map((side, i) => (
-            <SideBarTree side={side} i={i} key={i} />
+            <SideBarTree side={side} key={i} />
           ))}
         </ul>
       )}
